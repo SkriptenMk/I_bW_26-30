@@ -31,10 +31,12 @@ book:
         - notebooks/261020_listen/261020_listen.ipynb
         - notebooks/261103_uebungen/261103_uebungen.ipynb
         - notebooks/261124_funktionen/261124_funktionen.ipynb
+        - notebooks/261201_funktionen_II/261201_funktionen_II.ipynb
   appendices:                  # Musterlösungen (HTML und PDF)
     - notebooks/261020_listen/261020_listen_loesung.ipynb
     - notebooks/261103_uebungen/261103_uebungen_loesung.ipynb
     - notebooks/261124_funktionen_loesungen/26124_funktionen_loesungen.ipynb
+    - notebooks/261201_funktionen_II_loesungen/261201_funktionen_II_loesungen.ipynb
 
 format:
   html:
