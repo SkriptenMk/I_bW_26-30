@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Funktionen: Anwendungsübungen und Vorgabewerte – Unterlagen für das obligatorische Fach Informatik in der Klasse 1bW</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../notebooks/261020_listen/261020_listen_loesung.html" rel="next">
+<link href="../../notebooks/261124_funktionen/261124_funktionen.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-fd437c11ef914449285a5c26e0daa494.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Zum Hauptinhalt springen</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Symbolleiste">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Pfad"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/260818_einfuehrung/260818_einfuehrung.html">Einführung</a></li><li class="breadcrumb-item"><a href="../../notebooks/261201_funktionen_II/261201_funktionen_II.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Funktionen: Anwendungsübungen und Vorgabewerte</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Website">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../../">Unterlagen für das obligatorische Fach Informatik in der Klasse 1bW</a> 
+        <div class="sidebar-tools-main">
+    <a href="../../Unterlagen-für-das-obligatorische-Fach-Informatik-in-der-Klasse-1bW.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Suchen"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Obligatorisches Fach Informatik (1bW)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Einführung</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/260818_einfuehrung/260818_einfuehrung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Einführung</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/260825_arbeitsumgebung/260825_arbeitsumgebung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Einrichten der Arbeitsumgebung</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/260825_einf_python/260825_einf_python.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Eine sehr kurze Einführung in Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/260901_fahne_I/260901_fahne_I.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Problemlösung in der Informatik</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/260908_blume/160908_blume.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Wiederholungen in Python (For-Schleifen)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/260915_blume_II/260915_blume_II.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Bedingungen in Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/260922_farbstift/260922_farbstift.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Farbstiftschachtel (verschachtelte <code>for-schleifen</code>)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/261020_listen/261020_listen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Datenstrukturen: Python-Listen</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/261103_uebungen/261103_uebungen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Programmierübungen</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/261124_funktionen/261124_funktionen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Funktionen in Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/261201_funktionen_II/261201_funktionen_II.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Funktionen: Anwendungsübungen und Vorgabewerte</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Anhang</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/261020_listen/261020_listen_loesung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Datenstrukturen: Python-Listen (Musterlösung)</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/261103_uebungen/261103_uebungen_loesung.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Programmierübungen</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/261124_funktionen_loesungen/261124_funktionen_loesungen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">Musterlösungen Funktionen in Python</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../notebooks/261201_funktionen_II_loesungen/261201_funktionen_II_loesungen.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Musterlösungen Funktionen: Anwendungsübungen und Vorgabewerte</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+   
+  <ul>
+  <li><a href="#anlegen-der-funktion" id="toc-anlegen-der-funktion" class="nav-link active" data-scroll-target="#anlegen-der-funktion"><span class="header-section-number">11.0.1</span> Anlegen der Funktion</a></li>
+  <li><a href="#aufruf-der-funktion" id="toc-aufruf-der-funktion" class="nav-link" data-scroll-target="#aufruf-der-funktion"><span class="header-section-number">11.0.2</span> Aufruf der Funktion</a></li>
+  <li><a href="#den-funktionsaufruf-mit-dem-debugger-beobachten" id="toc-den-funktionsaufruf-mit-dem-debugger-beobachten" class="nav-link" data-scroll-target="#den-funktionsaufruf-mit-dem-debugger-beobachten"><span class="header-section-number">11.0.3</span> Den Funktionsaufruf mit dem Debugger beobachten</a></li>
+  <li><a href="#funktionen-mit-vorgabewerten" id="toc-funktionen-mit-vorgabewerten" class="nav-link" data-scroll-target="#funktionen-mit-vorgabewerten"><span class="header-section-number">11.1</span> Funktionen mit Vorgabewerten</a>
+  <ul class="collapse">
+  <li><a href="#teil-a-funktionen-ohne-vorgabewerte" id="toc-teil-a-funktionen-ohne-vorgabewerte" class="nav-link" data-scroll-target="#teil-a-funktionen-ohne-vorgabewerte"><span class="header-section-number">11.1.1</span> Teil A: Funktionen ohne Vorgabewerte</a></li>
+  <li><a href="#teil-b-funktionen-mit-vorgabewerten" id="toc-teil-b-funktionen-mit-vorgabewerten" class="nav-link" data-scroll-target="#teil-b-funktionen-mit-vorgabewerten"><span class="header-section-number">11.1.2</span> Teil B: Funktionen mit Vorgabewerten</a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-code-links"><h2>Code-Links</h2><ul><li><a href="https://colab.research.google.com/github/SkriptenMk/I_bW_26-30/blob/main/notebooks/261201_funktionen_II/261201_funktionen_II.ipynb"><i class="bi bi-rocket-takeoff"></i>In Colab öffnen</a></li><li><a href="https://mybinder.org/v2/gh/SkriptenMk/I_bW_26-30/main?labpath=notebooks%2F261201_funktionen_II%2F261201_funktionen_II.ipynb"><i class="bi bi-box-arrow-up-right"></i>In Binder öffnen</a></li><li><a href="261201_funktionen_II.ipynb"><i class="bi bi-download"></i>Notebook herunterladen</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Pfad"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../notebooks/260818_einfuehrung/260818_einfuehrung.html">Einführung</a></li><li class="breadcrumb-item"><a href="../../notebooks/261201_funktionen_II/261201_funktionen_II.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Funktionen: Anwendungsübungen und Vorgabewerte</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Funktionen: Anwendungsübungen und Vorgabewerte</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Im letzten Notebook wurde gezeigt, wie Python-Code-Snippets durch die Definition von Funktionen für wiederholte Anwendung zur Verfügung gestellt werden können. In diesem Zusammenhang lohnt es sich, kurz innezuhalten und zu überlegen, was geschieht, wenn eine selbst definierte Funktion angelegt und anschliessend aufgerufen wird. Beobachten wir das am gleichen Beispiel wie im letzten Notebook.</p>
+<div id="edafa184" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> pythagoras(a: <span class="bu">float</span>, b: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Berechnet die Länge der Hypotenuse in einem rechtwinkligen</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Dreieck.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">    </span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">    Parameter:</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">        a: Kathete a</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">        b: Kathete b</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co">        </span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">    Rückgabewert:</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">        Die Hypotenuse in der Einheit der Eingabewerte."""</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    c <span class="op">=</span> (a<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> b<span class="op">**</span><span class="dv">2</span>)<span class="op">**</span>(<span class="dv">1</span><span class="op">/</span><span class="dv">2</span>)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> c</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="anlegen-der-funktion" class="level3" data-number="11.0.1">
+<h3 data-number="11.0.1" class="anchored" data-anchor-id="anlegen-der-funktion"><span class="header-section-number">11.0.1</span> Anlegen der Funktion</h3>
+<p>Was geschieht, wenn die Zelle mit der <code>def</code>-Anweisung ausgeführt wird?</p>
+<ol type="1">
+<li>Python liest die <code>def</code>-Anweisung und erzeugt daraus ein Funktionsobjekt. Dieses enthält den Code des Funktionskörpers, die Namen der Parameter <code>a</code> und <code>b</code>, die Typhinweise und den Docstring.</li>
+<li>Das Funktionsobjekt wird im Arbeitsspeicher abgelegt und unter dem Namen <code>pythagoras</code> verfügbar gemacht – ähnlich wie bei einer Zuweisung an eine Variable.</li>
+<li>Der Funktionskörper wird dabei nicht ausgeführt. Es wird also noch nichts berechnet, und es gibt noch keine Variablen <code>a</code>, <code>b</code> oder <code>c</code>.</li>
+</ol>
+<p>Deshalb erscheint beim Ausführen der Zelle auch keine Ausgabe. Die Funktion steht jetzt bereit, um beliebig oft aufgerufen zu werden.</p>
+</section>
+<section id="aufruf-der-funktion" class="level3" data-number="11.0.2">
+<h3 data-number="11.0.2" class="anchored" data-anchor-id="aufruf-der-funktion"><span class="header-section-number">11.0.2</span> Aufruf der Funktion</h3>
+<p>Was geschieht beim Aufruf <code>pythagoras(3, 4)</code>?</p>
+<ol type="1">
+<li>Python findet unter dem Namen <code>pythagoras</code> das Funktionsobjekt, das beim Ausführen der <code>def</code>-Anweisung erzeugt wurde.</li>
+<li>Für diesen Aufruf wird ein eigener, lokaler Namensraum angelegt. Darin erhalten die <em>Parameter</em> <code>a</code> und <code>b</code> die <em>Argumente</em> <code>3</code> und <code>4</code> als Werte.</li>
+<li>Der Funktionskörper wird ausgeführt: <code>(a**2 + b**2)**(1/2)</code> wird berechnet und das Resultat <code>5.0</code> der lokalen Variablen <code>c</code> zugewiesen.</li>
+<li><code>return c</code> beendet die Funktion. Der Programmablauf kehrt an die Stelle des Aufrufs zurück, und dort steht nun der Wert <code>5.0</code>.</li>
+<li>Der lokale Namensraum wird gelöscht; <code>a</code>, <code>b</code> und das lokale <code>c</code> existieren nicht mehr.</li>
+</ol>
+<p>Das <code>c</code> in der Zeile <code>c = pythagoras(3, 4)</code> ist deshalb eine <em>andere</em> Variable als das <code>c</code> innerhalb der Funktion. Sie erhält lediglich den Wert, den die Funktion zurückgegeben hat.</p>
+<div id="249c773b" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>c <span class="op">=</span> pythagoras(<span class="dv">3</span>, <span class="dv">4</span>)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(c)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>5.0</code></pre>
+</div>
+</div>
+</section>
+<section id="den-funktionsaufruf-mit-dem-debugger-beobachten" class="level3" data-number="11.0.3">
+<h3 data-number="11.0.3" class="anchored" data-anchor-id="den-funktionsaufruf-mit-dem-debugger-beobachten"><span class="header-section-number">11.0.3</span> Den Funktionsaufruf mit dem Debugger beobachten</h3>
+<p>Mit dem Debugger von VS Code lässt sich Schritt für Schritt nachverfolgen, welche Werte die Variablen während des Funktionsaufrufs haben. Gehen Sie dazu wie folgt vor:</p>
+<p><strong>1. Zeilennummern einblenden</strong></p>
+<p>Klicken Sie in die Zelle mit der Funktion <code>pythagoras</code> und drücken Sie <code>Esc</code> und danach <code>L</code>. Links neben dem Code erscheinen nun Zeilennummern. Die Berechnung <code>c = (a**2 + b**2)**(1/2)</code> steht auf Zeile 12, <code>return c</code> auf Zeile 13.</p>
+<p><strong>2. Breakpoints setzen</strong></p>
+<p>Fahren Sie mit der Maus links neben die Zeilennummer 12. Es erscheint ein blasser roter Punkt. Klicken Sie darauf – der Punkt wird kräftig rot. Damit ist ein <em>Breakpoint</em> (Haltepunkt) gesetzt. Setzen Sie auf die gleiche Weise einen zweiten Breakpoint auf Zeile 13.</p>
+<p>Ein Breakpoint bewirkt, dass das Programm vor der Ausführung dieser Zeile anhält.</p>
+<p><strong>3. Funktion neu anlegen</strong></p>
+<p>Führen Sie die Zelle mit der Funktion <code>pythagoras</code> noch einmal ganz normal aus (<code>Shift</code> + <code>Enter</code>), damit die Funktion sicher in der aktuellen Form angelegt ist.</p>
+<p><strong>4. Debugging starten</strong></p>
+<p>Gehen Sie zur Zelle mit dem Funktionsaufruf <code>c = pythagoras(3, 4)</code>. Klicken Sie auf den kleinen Pfeil neben dem Ausführen-Symbol links der Zelle und wählen Sie <strong>Debug Cell</strong>.</p>
+<p>VS Code wechselt nun in die Ansicht <em>Ausführen und Debuggen</em>. Die Ausführung hält bei Zeile 12 an; die Zeile ist gelb markiert. Am oberen Bildschirmrand erscheint eine Leiste mit den Steuerknöpfen des Debuggers.</p>
+<p><strong>5. Variablen beobachten</strong></p>
+<p>In der Seitenleiste links finden Sie den Bereich <strong>Variables</strong> (bzw. <strong>Variablen</strong>) mit den Unterbereichen:</p>
+<ul>
+<li><strong>Locals</strong>: die lokalen Variablen der Funktion, die gerade ausgeführt wird,</li>
+<li><strong>Globals</strong>: die Variablen ausserhalb der Funktion.</li>
+</ul>
+<p>Darunter zeigt der Bereich <strong>Call Stack</strong> (Aufrufliste), in welcher Funktion sich das Programm gerade befindet.</p>
+<p>Sie können den aktuellen Wert einer Variablen auch sehen, indem Sie im Code mit der Maus über ihren Namen fahren.</p>
+<p><strong>6. Weiterlaufen lassen</strong></p>
+<p>Mit <strong>Continue</strong> (blaues Dreieck in der Debug-Leiste oder <code>F5</code>) läuft das Programm bis zum nächsten Breakpoint weiter. Nach dem zweiten Continue läuft die Zelle zu Ende und der Debugger wird beendet.</p>
+<p>Die Werte der globalen Variablen sehen Sie danach über die Schaltfläche <strong>Variables</strong> (bzw. <strong>Jupyter Variables</strong>) in der Symbolleiste des Notebooks.</p>
+<p>Um einen Breakpoint wieder zu entfernen, klicken Sie erneut auf den roten Punkt.</p>
+</section>
+<section id="funktionen-mit-vorgabewerten" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="funktionen-mit-vorgabewerten"><span class="header-section-number">11.1</span> Funktionen mit Vorgabewerten</h2>
+<p>Gerade bei repetitiven Berechnungen kommt es vor, dass einzelne Parameter einer Formel meistens, aber eben nicht immer, die gleichen Werte aufweisen.</p>
+<p>Als Beispiel soll eine Funktion definiert werden, welche die Fläche eines Kreises berechnet. Standardmässig soll dabei <span class="math inline">\(\pi \approx 3.14\)</span> gerechnet werden. Es soll aber möglich sein, für <span class="math inline">\(\pi\)</span> einen anderen Wert zu verwenden.</p>
+<div id="05aef369" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math <span class="co"># stellt den exakten Wert von Pi zur Verfügung</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> kreisflaeche(radius: <span class="bu">float</span>, pi: <span class="bu">float</span> <span class="op">=</span> <span class="fl">3.14</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Berechne die Fläche eines Kreises.</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="co">    Die Fläche wird nach der Formel A = pi * r**2 berechnet. Für die</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co">    Kreiszahl wird standardmässig der Näherungswert 3.14 verwendet.</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="co">    Bei Bedarf kann ein genauerer Wert (z. B. ``math.pi``) oder eine</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co">    andere Näherung (z. B. ``22 / 7``) übergeben werden.</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="co">    Parameters</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="co">    ----------</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co">    radius : float</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co">        Der Radius des Kreises. Der Wert sollte nicht negativ sein.</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co">    pi : float, optional</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="co">        Der Wert, der für die Kreiszahl verwendet wird. Vorgabewert</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a><span class="co">        ist 3.14.</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co">    Returns</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="co">    -------</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co">    float</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co">        Die Fläche des Kreises in der Quadrateinheit des Radius.</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="co">    Examples</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="co">    --------</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co">    &gt;&gt;&gt; kreisflaeche(2)</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a><span class="co">    12.56</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a><span class="co">    &gt;&gt;&gt; kreisflaeche(2, pi=3.0)</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="co">    12.0</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> pi <span class="op">*</span> radius <span class="op">**</span> <span class="dv">2</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Dadurch, dass in der Definition der Funktion <code>kreisflaeche</code> der Variable <code>pi</code> mit <code>= 3.14</code> der Wert 3.14 zugewiesen wird, wird standardmässig dieser Wert verwendet. Wie alle Variablen, kann aber auch <code>pi</code> überschrieben werden.</p>
+<div id="eb3ee703" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(kreisflaeche(<span class="dv">2</span>))                <span class="co"># 12.56            → Vorgabewert 3.14</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(kreisflaeche(<span class="dv">2</span>, math.pi))       <span class="co"># 12.566370614...  → exakter Wert</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(kreisflaeche(<span class="dv">2</span>, pi<span class="op">=</span><span class="dv">22</span><span class="op">/</span><span class="dv">7</span>))       <span class="co"># 12.571...        → Näherungsbruch</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>12.56
+12.566370614359172
+12.571428571428571</code></pre>
+</div>
+</div>
+<section id="teil-a-funktionen-ohne-vorgabewerte" class="level3" data-number="11.1.1">
+<h3 data-number="11.1.1" class="anchored" data-anchor-id="teil-a-funktionen-ohne-vorgabewerte"><span class="header-section-number">11.1.1</span> Teil A: Funktionen ohne Vorgabewerte</h3>
+<p>In den ersten drei Übungen müssen beim Aufruf <strong>alle</strong> Argumente angegeben werden.</p>
+<section id="übung-1-der-fehlende-winkel" class="level4" data-number="11.1.1.1">
+<h4 data-number="11.1.1.1" class="anchored" data-anchor-id="übung-1-der-fehlende-winkel"><span class="header-section-number">11.1.1.1</span> Übung 1: Der fehlende Winkel</h4>
+<p><em>Formelsammlung S. 86 – Winkelsumme</em></p>
+<p>In jedem Dreieck gilt</p>
+<p><span class="math display">\[\alpha + \beta + \gamma = 180° .\]</span></p>
+<p><strong>Aufgabe</strong></p>
+<ol type="1">
+<li>Ergänzen Sie die Funktion <code>dritter_winkel(alpha, beta)</code>, die aus zwei Innenwinkeln (in Grad) den dritten berechnet. Schreiben Sie Typ-Hinweise und einen Docstring wie im Beispiel <code>kreisflaeche</code>.</li>
+<li>Ein Dreieck hat die Winkel <span class="math inline">\(\alpha = 48°\)</span> und <span class="math inline">\(\beta = 77°\)</span>. Wie gross ist <span class="math inline">\(\gamma\)</span>?</li>
+</ol>
+<div id="300c6f29" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dritter_winkel(alpha: <span class="bu">float</span>, beta: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Berechne den dritten Innenwinkel eines Dreiecks.</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="co">    ...</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">    """</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Ihr Code</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Kontrolle mit <code>assert</code></strong></p>
+<p>Die folgende Zelle überprüft automatisch, ob Ihre Funktion richtig rechnet. Dazu wird die Anweisung <code>assert</code> (engl. <em>behaupten, versichern</em>) verwendet:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> dritter_winkel(<span class="dv">50</span>, <span class="dv">60</span>) <span class="op">==</span> <span class="dv">70</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Hinter <code>assert</code> steht eine Bedingung, also eine Behauptung, die wahr sein sollte. Python wertet diese Bedingung aus:</p>
+<ul>
+<li>Ist sie <strong>wahr</strong> (<code>True</code>), geschieht nichts, und Python fährt mit der nächsten Zeile weiter.</li>
+<li>Ist sie <strong>falsch</strong> (<code>False</code>), bricht Python die Ausführung der Zelle sofort ab und meldet einen <code>AssertionError</code>. Die Fehlermeldung zeigt, in welcher Zeile die Behauptung nicht zutraf.</li>
+</ul>
+<p>Jede <code>assert</code>-Zeile ist ein <em>Testfall</em>: Die Funktion wird mit Werten aufgerufen, für die das richtige Resultat bekannt ist, und das Ergebnis wird damit verglichen. Nur wenn alle Testfälle bestanden sind, wird die Zelle bis zum Ende ausgeführt, und die Meldung «alle Tests bestanden» erscheint.</p>
+<p><strong>Zweck:</strong> Sie müssen die Resultate nicht von Hand nachprüfen, sondern erhalten sofort eine Rückmeldung. Wenn Sie Ihre Funktion später verändern, können Sie die Tests einfach erneut ausführen und sehen, ob noch alles stimmt.</p>
+<p><strong>Vorgehen</strong></p>
+<ol type="1">
+<li>Führen Sie zuerst die Zelle mit Ihrer Funktion aus, damit die aktuelle Fassung angelegt ist.</li>
+<li>Führen Sie danach die Testzelle aus.</li>
+<li>Erscheint ein <code>AssertionError</code>, rufen Sie die Funktion mit den Werten aus der betroffenen Zeile selbst auf und vergleichen Sie das Resultat mit dem erwarteten Wert. Korrigieren Sie dann Ihre Funktion – nicht den Test.</li>
+</ol>
+<p>Solange die Funktion nur aus dem Docstring und dem Kommentar <code># Ihr Code</code> besteht, gibt sie <code>None</code> zurück. Der erste Test schlägt deshalb mit einem <code>AssertionError</code> fehl. Das ist so beabsichtigt.</p>
+<div id="6dc78a95" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kontrolle – diese Zelle sollte ohne Fehlermeldung durchlaufen</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> dritter_winkel(<span class="dv">50</span>, <span class="dv">60</span>) <span class="op">==</span> <span class="dv">70</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> dritter_winkel(<span class="dv">90</span>, <span class="dv">45</span>) <span class="op">==</span> <span class="dv">45</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> dritter_winkel(<span class="dv">48</span>, <span class="dv">77</span>) <span class="op">==</span> <span class="dv">55</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Übung 1: alle Tests bestanden"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="übung-2-giebelwand" class="level4" data-number="11.1.1.2">
+<h4 data-number="11.1.1.2" class="anchored" data-anchor-id="übung-2-giebelwand"><span class="header-section-number">11.1.1.2</span> Übung 2: Giebelwand</h4>
+<p><em>Formelsammlung S. 87 – Flächeninhalt</em></p>
+<p>Die Giebelwand eines Hauses ist ein Dreieck. Die Breite des Hauses bildet die Grundseite <span class="math inline">\(a\)</span>, die Höhe des Giebels ist <span class="math inline">\(h_a\)</span>. Für die Fläche gilt</p>
+<p><span class="math display">\[A = \frac{1}{2}\,a\,h_a .\]</span></p>
+<p><strong>Aufgabe</strong></p>
+<ol type="1">
+<li>Definieren Sie eine Funktion <code>flaeche_dreieck(a, h_a)</code> mit Typ-Hinweisen und Docstring.</li>
+<li>Die Giebelwand ist 9.6 m breit und 4.5 m hoch. Wie viele m² müssen gestrichen werden?</li>
+</ol>
+<div id="ece50e4b" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ihre Lösung</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="25fde983" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kontrolle</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> flaeche_dreieck(<span class="dv">6</span>, <span class="dv">4</span>) <span class="op">==</span> <span class="dv">12</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> flaeche_dreieck(<span class="dv">5</span>, <span class="dv">3</span>) <span class="op">==</span> <span class="fl">7.5</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">round</span>(flaeche_dreieck(<span class="fl">9.6</span>, <span class="fl">4.5</span>), <span class="dv">2</span>) <span class="op">==</span> <span class="fl">21.6</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Übung 2: alle Tests bestanden"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="übung-3-diagonalstrebe-eines-gartentors" class="level4" data-number="11.1.1.3">
+<h4 data-number="11.1.1.3" class="anchored" data-anchor-id="übung-3-diagonalstrebe-eines-gartentors"><span class="header-section-number">11.1.1.3</span> Übung 3: Diagonalstrebe eines Gartentors</h4>
+<p><em>Formelsammlung S. 88 – Satz von Pythagoras</em></p>
+<p>Ein rechteckiges Gartentor soll mit einer diagonalen Strebe verstärkt werden. Die Strebe bildet mit der Breite <span class="math inline">\(a\)</span> und der Höhe <span class="math inline">\(b\)</span> des Tors ein rechtwinkliges Dreieck; sie selbst ist die Hypotenuse <span class="math inline">\(c\)</span>:</p>
+<p><span class="math display">\[a^2 + b^2 = c^2 \qquad\Rightarrow\qquad c = \sqrt{a^2 + b^2} .\]</span></p>
+<p><em>Hinweis:</em> Für die Quadratwurzel braucht es keine Bibliothek, denn <span class="math inline">\(\sqrt{x} = x^{0.5}\)</span>. In Python schreibt man <code>x ** 0.5</code>.</p>
+<p><strong>Aufgabe</strong></p>
+<ol type="1">
+<li>Definieren Sie eine Funktion <code>hypotenuse(a, b)</code> mit Typ-Hinweisen und Docstring.</li>
+<li>Das Tor ist 1.2 m breit und 1.6 m hoch. Wie lang muss die Strebe sein?</li>
+</ol>
+<div id="1b1d424c" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ihre Lösung</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="a6d7192d" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kontrolle</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hypotenuse(<span class="dv">3</span>, <span class="dv">4</span>) <span class="op">==</span> <span class="dv">5</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hypotenuse(<span class="dv">5</span>, <span class="dv">12</span>) <span class="op">==</span> <span class="dv">13</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">round</span>(hypotenuse(<span class="fl">1.2</span>, <span class="fl">1.6</span>), <span class="dv">6</span>) <span class="op">==</span> <span class="dv">2</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Übung 3: alle Tests bestanden"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+<section id="teil-b-funktionen-mit-vorgabewerten" class="level3" data-number="11.1.2">
+<h3 data-number="11.1.2" class="anchored" data-anchor-id="teil-b-funktionen-mit-vorgabewerten"><span class="header-section-number">11.1.2</span> Teil B: Funktionen mit Vorgabewerten</h3>
+<p>In den folgenden drei Übungen werden die Funktionen aus Teil A um einen Parameter mit Vorgabewert erweitert. Wird das Argument beim Aufruf weggelassen, verhält sich die Funktion so, wie es im häufigsten Fall gewünscht ist.</p>
+<section id="übung-4-winkel-in-grad-oder-gon" class="level4" data-number="11.1.2.1">
+<h4 data-number="11.1.2.1" class="anchored" data-anchor-id="übung-4-winkel-in-grad-oder-gon"><span class="header-section-number">11.1.2.1</span> Übung 4: Winkel in Grad oder Gon</h4>
+<p><em>Formelsammlung S. 86 – Winkelsumme</em></p>
+<p>In der Schweizer Vermessung werden Winkel oft in <strong>Gon</strong> angegeben: Ein voller Kreis hat 400 gon, die Winkelsumme im Dreieck beträgt deshalb 200 gon statt 180°.</p>
+<p><strong>Aufgabe</strong></p>
+<ol type="1">
+<li>Erweitern Sie die Funktion aus Übung 1 zu <code>dritter_winkel(alpha, beta, winkelsumme=180)</code>. Wird <code>winkelsumme</code> weggelassen, rechnet die Funktion wie bisher in Grad. Passen Sie auch den Docstring an.</li>
+<li>Ein Vermessungsteam misst <span class="math inline">\(\alpha = 62\)</span> gon und <span class="math inline">\(\beta = 85\)</span> gon. Wie gross ist <span class="math inline">\(\gamma\)</span>?</li>
+<li>Warum ist 180 ein sinnvoller Vorgabewert?</li>
+</ol>
+<div id="00f17fb1" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ihre Lösung</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="5941d7f0" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kontrolle</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> dritter_winkel(<span class="dv">50</span>, <span class="dv">60</span>) <span class="op">==</span> <span class="dv">70</span>              <span class="co"># Vorgabewert: Grad</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> dritter_winkel(<span class="dv">50</span>, <span class="dv">60</span>, winkelsumme<span class="op">=</span><span class="dv">200</span>) <span class="op">==</span> <span class="dv">90</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> dritter_winkel(<span class="dv">50</span>, <span class="dv">60</span>, <span class="dv">200</span>) <span class="op">==</span> <span class="dv">90</span>         <span class="co"># auch als Positionsargument</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> dritter_winkel(<span class="dv">62</span>, <span class="dv">85</span>, winkelsumme<span class="op">=</span><span class="dv">200</span>) <span class="op">==</span> <span class="dv">53</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Übung 4: alle Tests bestanden"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="übung-5-vom-plan-zur-wirklichkeit" class="level4" data-number="11.1.2.2">
+<h4 data-number="11.1.2.2" class="anchored" data-anchor-id="übung-5-vom-plan-zur-wirklichkeit"><span class="header-section-number">11.1.2.2</span> Übung 5: Vom Plan zur Wirklichkeit</h4>
+<p><em>Formelsammlung S. 87 – Flächeninhalt; S. 88 – Ähnlichkeitssätze</em></p>
+<p>Auf einem Bauplan im Massstab 1 : 100 misst man die Grundseite und die Höhe einer dreieckigen Giebelwand in <strong>Zentimetern</strong>. Die reale Wand ist zum Dreieck auf dem Plan ähnlich: Alle Längen sind um den Faktor 100 grösser.</p>
+<p><strong>Aufgabe</strong></p>
+<ol type="1">
+<li>Definieren Sie eine Funktion <code>reale_flaeche(a, h_a, massstab=100)</code>. Die Längen werden in cm auf dem Plan übergeben, das Resultat soll die reale Fläche in <strong>m²</strong> sein. Verwenden Sie Ihre Funktion <code>flaeche_dreieck</code> aus Übung 2. <em>Hinweis:</em> 1 m² = 10 000 cm².</li>
+<li>Auf dem Plan ist die Giebelwand 9.6 cm breit und 4.5 cm hoch. Wie gross ist die reale Fläche? Wie gross wäre sie bei einem Plan im Massstab 1 : 50?</li>
+<li>Um welchen Faktor ändert sich die Fläche, wenn der Massstab halbiert wird (1 : 50 statt 1 : 100)? Begründen Sie mit den Ähnlichkeitssätzen.</li>
+</ol>
+<div id="21f5a1e2" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ihre Lösung</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="39822e2d" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kontrolle</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> reale_flaeche(<span class="dv">6</span>, <span class="dv">4</span>) <span class="op">==</span> <span class="dv">12</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> reale_flaeche(<span class="dv">6</span>, <span class="dv">4</span>, massstab<span class="op">=</span><span class="dv">50</span>) <span class="op">==</span> <span class="dv">3</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">round</span>(reale_flaeche(<span class="fl">9.6</span>, <span class="fl">4.5</span>), <span class="dv">2</span>) <span class="op">==</span> <span class="fl">21.6</span></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> <span class="bu">round</span>(reale_flaeche(<span class="fl">9.6</span>, <span class="fl">4.5</span>, <span class="dv">50</span>), <span class="dv">2</span>) <span class="op">==</span> <span class="fl">5.4</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Übung 5: alle Tests bestanden"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="übung-6-gerundete-strebenlänge" class="level4" data-number="11.1.2.3">
+<h4 data-number="11.1.2.3" class="anchored" data-anchor-id="übung-6-gerundete-strebenlänge"><span class="header-section-number">11.1.2.3</span> Übung 6: Gerundete Strebenlänge</h4>
+<p><em>Formelsammlung S. 88 – Satz von Pythagoras</em></p>
+<p>Für die Werkstatt genügt es, die Länge der Strebe aus Übung 3 auf Millimeter genau anzugeben, also auf <strong>drei Nachkommastellen</strong> in Metern. Manchmal wird aber eine andere Genauigkeit gewünscht.</p>
+<p><em>Hinweis:</em> Die eingebaute Funktion <code>round(zahl, stellen)</code> rundet auf die gewünschte Anzahl Nachkommastellen, z. B. <code>round(2.71828, 2)</code> → <code>2.72</code>.</p>
+<p><strong>Aufgabe</strong></p>
+<ol type="1">
+<li>Erweitern Sie die Funktion aus Übung 3 zu <code>hypotenuse(a, b, nachkommastellen=3)</code>, die das Resultat rundet.</li>
+<li>Ein Tor ist 1.15 m breit und 1.8 m hoch. Geben Sie die Strebenlänge einmal mit dem Vorgabewert und einmal auf Zentimeter genau an.</li>
+</ol>
+<div id="8cf1d151" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Ihre Lösung</span></span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="e28daa89" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Kontrolle</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hypotenuse(<span class="dv">3</span>, <span class="dv">4</span>) <span class="op">==</span> <span class="dv">5</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hypotenuse(<span class="dv">1</span>, <span class="dv">1</span>) <span class="op">==</span> <span class="fl">1.414</span></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hypotenuse(<span class="dv">1</span>, <span class="dv">1</span>, nachkommastellen<span class="op">=</span><span class="dv">1</span>) <span class="op">==</span> <span class="fl">1.4</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hypotenuse(<span class="fl">1.15</span>, <span class="fl">1.8</span>) <span class="op">==</span> <span class="fl">2.136</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="cf">assert</span> hypotenuse(<span class="fl">1.15</span>, <span class="fl">1.8</span>, <span class="dv">2</span>) <span class="op">==</span> <span class="fl">2.14</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Übung 6: alle Tests bestanden"</span>)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollbarer Code","output":"Scrollbare Ausgabe"};
+  </script>
+<nav class="page-navigation" aria-label="Seite">
+  <div class="nav-page nav-page-previous">
+      <a href="../../notebooks/261124_funktionen/261124_funktionen.html" class="pagination-link" aria-label="Funktionen in Python">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Funktionen in Python</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../notebooks/261020_listen/261020_listen_loesung.html" class="pagination-link" aria-label="Datenstrukturen: Python-Listen (Musterlösung)">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Datenstrukturen: Python-Listen (Musterlösung)</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
